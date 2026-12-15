@@ -160,6 +160,15 @@
       ومعرّف حسابك ويحفظها على جهازك للعرض والربط؛ لا يوجد خادم لنا يستقبلها
       بعد، وتسجيل الدخول نفسه يتم مع جوجل وتخضع بياناته لسياسة جوجل. الحساب
       لا يفكّ القفل أبدًا، ولن يُطلب منك لاستخدام الحجب الأساسي.</li>
+    <li><strong>أكواد استبدال شهر Pro</strong> (من 1.0.0-rc7، والخادم
+      غير مفعَّل بعد): عند تفعيل خادم الاستحقاق وإدخالك كودًا، يُرسَل
+      الكود ومعرّف تثبيت عشوائي — وإن سجّلت دخولك بجوجل رمز هوية
+      طازج للتحقق وربط المنح بحسابك — إلى الخادم عبر HTTPS. تُحفَظ
+      الأكواد مجزّأة فقط، ويُحفَظ ربط الاستحقاق (معرّف الحساب أو
+      التثبيت) وتاريخ انتهائه وعدّادات محاولات فاشلة وعنوان IP ضمن
+      حد المحاولات ضد التخمين. بلا حساب يرتبط المنح بهذا التثبيت فقط
+      ولا يُستعاد بعد حذف التطبيق. في rc7 بلا رابط خادم لا يُرسَل شيء.
+      الاستبدال لا يفك القفل أبدًا.</li>
     <li><strong>اشتراك إضافات</strong> مخطط له بسعر ١٠٠ جنيه مصري شهريًا
       (قد تتغير الأسعار والضرائب والرسوم، وتُعرض الشروط النهائية — التجديد
       والإلغاء والاسترداد — بوضوح قبل أي شراء). الدفع يعالجه مزوّد دفع خارجي
@@ -349,6 +358,18 @@
       receives them yet, and sign-in itself happens with Google under Google's
       policy. An account never unlocks the pact, and it will never be required
       for core blocking.</li>
+    <li><strong>One-month Pro redeem codes</strong> (from 1.0.0-rc7; the
+      server is not switched on yet): when the entitlement server is
+      enabled and you enter a code, the code and a random install
+      identifier — and, if you are signed in with Google, a fresh ID
+      token to verify and link the grant to your account — are sent to
+      the server over HTTPS. Codes are stored only as hashes; the
+      entitlement link (account or install identifier), its expiry,
+      failed-attempt counters, and your IP address for anti-guessing
+      rate limits are stored. Without an account the grant links to
+      this install only and cannot be restored after deleting the app.
+      In rc7, with no server address configured, nothing is sent.
+      Redeeming never unlocks the pact.</li>
     <li><strong>An extras subscription</strong> planned at EGP 100 per month
       (prices, taxes, and fees may change, and the final terms — renewal,
       cancellation, refunds — will be shown clearly before any purchase).
