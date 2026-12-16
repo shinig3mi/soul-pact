@@ -7,4 +7,4 @@
 - سياسة الخصوصية / Privacy Policy: https://shinig3mi.github.io/soul-pact/privacy/
 - التراخيص والمصادر / Licenses & Sources: https://shinig3mi.github.io/soul-pact/licenses/
 - ملف التحديثات: https://shinig3mi.github.io/soul-pact/update.json
-- التواصل والدعم: soulpact.support@gmail.com
+- التواصل والدعم: soulstudio.support@gmail.com
