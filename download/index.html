@@ -3,33 +3,91 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>تحميل Soul Pact</title>
-<meta name="description" content="تحميل Soul Pact لأندرويد — حجب ذاتي على جهازك، بلا إعلانات أو تتبّع.">
+<title>تحميل Soul Pact — عهدك مع نفسك</title>
+<meta name="description" content="حمّل Soul Pact لأندرويد: حجب ذاتي على جهازك، بلا إعلانات أو تتبّع، وبلا لقطات شاشة أو سجل تصفح.">
+<meta property="og:title" content="Soul Pact — عهدك مع نفسك">
+<meta property="og:description" content="حجب ذاتي على جهازك، بلا إعلانات أو تتبّع. حمّل النسخة 1.0.0 لأندرويد.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%231e4d3a'/%3E%3Cpath d='M50 78 V48 M50 52 C50 38 40 30 28 30 C28 44 38 52 50 52 M50 44 C50 30 60 22 72 22 C72 36 62 44 50 44' stroke='%23f7f1de' stroke-width='6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
-body{margin:0;background:#faf6ec;color:#22332a;font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;line-height:1.85}
-.wrap{max-width:760px;margin:0 auto;padding:32px 18px 64px}
-.hero{background:#1e4d3a;color:#f7f1de;border-radius:24px;padding:36px 28px;border-bottom:4px solid #b98a2f}
-.hero h1{margin:0 0 6px;font-size:2.2rem}.hero p{margin:0;color:#dfe8d8}
-.card{background:#fffdf7;border:1px solid #e3dcc8;border-radius:20px;padding:24px 28px;margin:20px 0}
-a{color:#1e4d3a;text-decoration-color:#b98a2f;text-underline-offset:3px;font-weight:600}
-.btn{display:inline-block;background:#1e4d3a;color:#f7f1de;padding:14px 28px;border-radius:999px;text-decoration:none;font-size:1.1rem}
-ol{padding-inline-start:24px}
+*{box-sizing:border-box}
+:root{--green:#1e4d3a;--green2:#2a6b4f;--cream:#faf6ec;--paper:#fffdf7;--gold:#b98a2f;--ink:#22332a;--muted:#5c6b60;--line:#e3dcc8}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;line-height:1.85}
+.wrap{max-width:880px;margin:0 auto;padding:28px 18px 56px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(150deg,#123527 0%,var(--green) 55%,var(--green2) 100%);color:#f7f1de;border-radius:32px;padding:52px 34px 44px;text-align:center;box-shadow:0 24px 50px rgba(18,53,39,.28)}
+.hero::after{content:"";position:absolute;inset:auto -60px -140px -60px;height:220px;background:radial-gradient(ellipse at center,rgba(185,138,47,.35),transparent 70%)}
+.logo{width:112px;height:112px;margin:0 auto 18px;display:block;filter:drop-shadow(0 10px 22px rgba(0,0,0,.35))}
+.hero h1{margin:0;font-size:2.9rem;line-height:1.2;letter-spacing:.5px}
+.tag{margin:6px 0 0;font-size:1.35rem;color:#e9dfc2}
+.sub{margin:14px auto 0;max-width:560px;color:#dfe8d8}
+.btn{position:relative;z-index:1;display:inline-block;margin-top:28px;background:linear-gradient(180deg,#d9a94a,#b98a2f);color:#1c2b21;font-weight:800;font-size:1.2rem;padding:16px 42px;border-radius:999px;text-decoration:none;box-shadow:0 12px 28px rgba(0,0,0,.32);transition:transform .15s ease,box-shadow .15s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(0,0,0,.36)}
+.meta{position:relative;z-index:1;margin-top:14px;color:#cfdcc9;font-size:.95rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:22px 0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:24px 26px;box-shadow:0 8px 24px rgba(34,51,42,.06)}
+.card h2{margin:0 0 10px;font-size:1.25rem;color:var(--green)}
+.feat{font-size:1.6rem;line-height:1}
+.card p{margin:8px 0 0;color:var(--muted)}
+.steps{counter-reset:s;list-style:none;margin:0;padding:0}
+.steps li{counter-increment:s;position:relative;padding-inline-start:52px;margin:14px 0}
+.steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:36px;height:36px;border-radius:50%;background:var(--green);color:#f7f1de;display:flex;align-items:center;justify-content:center;font-weight:800}
+.note{background:#f3ecd7;border:1px dashed var(--gold);border-radius:18px;padding:16px 20px;margin:22px 0;color:#4a3f1e}
+.en{direction:ltr;text-align:left}
+footer{margin-top:30px;text-align:center;color:var(--muted);font-size:.95rem}
+footer a{color:var(--green);font-weight:700;text-decoration-color:var(--gold);text-underline-offset:3px}
+.links{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:center;margin-bottom:10px}
+@media(max-width:560px){.hero{padding:40px 20px 36px}.hero h1{font-size:2.3rem}.btn{width:100%;text-align:center}}
 </style>
 </head>
 <body><div class="wrap">
-<header class="hero"><h1>Soul Pact</h1><p>عهدك مع نفسك — حجب ذاتي على جهازك، بلا إعلانات أو تتبّع.</p></header>
-<section class="card">
-<p><a class="btn" href="https://github.com/shinig3mi/soul-pact/releases/download/v1.0.0/Soul-Pact-1.0.0.apk">تحميل Soul Pact 1.0.0 لأندرويد</a></p>
-<ol>
-<li>نزّل ملف التطبيق من صفحة الإصدارات.</li>
-<li>اسمح بالتثبيت من هذا المصدر مرة واحدة إن طلب أندرويد ذلك.</li>
-<li>افتح التطبيق ووافق على القواعد، ثم فعّل الحماية بخطوات قصيرة.</li>
-</ol>
-<p>التحديثات: أول يومين من نزول نسخة جديدة التنبيه اختياري، وبعدها التحديث إجباري حتى تظل الحماية قوية. الحماية والقفل يظلان شغالين أثناء التحديث.</p>
-<ul>
-<li><a href="../privacy/">سياسة الخصوصية / Privacy Policy</a></li>
-<li><a href="../licenses/">التراخيص والمصادر / Licenses &amp; Sources</a></li>
-<li>التواصل والدعم: <a href="mailto:soulpact.support@gmail.com">soulpact.support@gmail.com</a></li>
-</ul>
+
+<header class="hero">
+<svg class="logo" viewBox="0 0 100 100" role="img" aria-label="Soul Pact">
+<circle cx="50" cy="50" r="46" fill="#f7f1de"/>
+<circle cx="50" cy="50" r="39" fill="none" stroke="#b98a2f" stroke-width="2.5"/>
+<path d="M50 80 V50 M50 54 C50 40 40 32 27 32 C27 46 37 54 50 54 M50 45 C50 31 60 23 73 23 C73 37 63 45 50 45" stroke="#1e4d3a" stroke-width="5.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<h1>Soul Pact</h1>
+<p class="tag">عهدك مع نفسك 🌱</p>
+<p class="sub">حجب ذاتي على جهازك أنت، يساعدك تلتزم بعهدك في لحظة الضعف — بلا إعلانات، بلا تتبّع، وبلا لقطات شاشة أو سجل تصفح.</p>
+<a class="btn" href="https://github.com/shinig3mi/soul-pact/releases/download/v1.0.0/Soul-Pact-1.0.0.apk">⬇ تحميل Soul Pact 1.0.0 لأندرويد</a>
+<p class="meta">مجاني • أندرويد 7 فأحدث • حوالي 5 ميجا • بلا حساب إجباري</p>
+</header>
+
+<section class="grid">
+<div class="card"><div class="feat">🛡️</div><h2>حجب فوري</h2><p>المواقع والكلمات الصريحة تُحجب لحظة ظهورها، مع عبارة تشجيعية وزر رجوع واضح.</p></div>
+<div class="card"><div class="feat">🔒</div><h2>قفل العهد</h2><p>كلمة سر مع شخص تثق فيه وتأجيل فتح 24 ساعة، فلا يُكسر العهد في لحظة ضعف.</p></div>
+<div class="card"><div class="feat">🤲</div><h2>لحظة ضعف؟</h2><p>زر نجدة مجاني دائمًا يقفل التطبيقات المختارة 30 دقيقة حتى تعدّي اللحظة.</p></div>
+<div class="card"><div class="feat">🌙</div><h2>وضع الليل والسلسلة</h2><p>حماية أشد ليلًا، وعدّاد أيام يريك تقدّمك ويشجّعك تكمل.</p></div>
+<div class="card"><div class="feat">🔕</div><h2>خصوصية كاملة</h2><p>لا إعلانات، لا تتبّع، لا لقطات شاشة، لا سجل تصفح، ولا تقارير لأي حد.</p></div>
+<div class="card"><div class="feat">🌍</div><h2>عربي وإنجليزي</h2><p>يتبع لغة موبايلك تلقائيًا، وتقدر تغيّرها من الإعدادات في أي وقت.</p></div>
 </section>
+
+<section class="card">
+<h2>خطوات التثبيت</h2>
+<ol class="steps">
+<li>نزّل ملف التطبيق من زر التحميل فوق.</li>
+<li>اسمح بالتثبيت من هذا المصدر مرة واحدة إن طلب أندرويد ذلك.</li>
+<li>افتح التطبيق ووافق على القواعد، ثم فعّل الحماية بخطوات قصيرة واحدة تلو الأخرى.</li>
+<li>اختر كلمة سر العهد مع شخص تثق فيه، وابدأ.</li>
+</ol>
+</section>
+
+<div class="note">التحديثات: أول يومين من نزول نسخة جديدة التنبيه اختياري، وبعدها التحديث إجباري حتى تظل الحماية قوية. الحماية والقفل يظلان شغالين أثناء التحديث، وبياناتك لا تُمسح.</div>
+
+<section class="card en" lang="en">
+<h2>Soul Pact — your pact with yourself</h2>
+<p>Self-blocking on your own device: instant blocking, a commitment lock with a trusted-person password and a 24-hour delayed unlock, and a free “weak moment” rescue button. No ads, no tracking, no screenshots, no browsing history.</p>
+<p><a href="https://github.com/shinig3mi/soul-pact/releases/download/v1.0.0/Soul-Pact-1.0.0.apk"><strong>Download Soul Pact 1.0.0 for Android</strong></a></p>
+</section>
+
+<footer>
+<div class="links">
+<a href="../privacy/">سياسة الخصوصية / Privacy Policy</a>
+<a href="../licenses/">التراخيص والمصادر / Licenses &amp; Sources</a>
+<a href="mailto:soulpact.support@gmail.com">الدعم / Support: soulpact.support@gmail.com</a>
+</div>
+<p>© 2026 أحمد سليمان — Soul Pact. جميع الحقوق محفوظة.</p>
+</footer>
+
 </div></body></html>
