@@ -32,7 +32,10 @@ body{margin:0;background:var(--cream);color:var(--ink);font-family:"IBM Plex San
 .steps li{counter-increment:s;position:relative;padding-inline-start:52px;margin:14px 0}
 .steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:36px;height:36px;border-radius:50%;background:var(--green);color:#f7f1de;display:flex;align-items:center;justify-content:center;font-weight:800}
 .note{background:#f3ecd7;border:1px dashed var(--gold);border-radius:18px;padding:16px 20px;margin:22px 0;color:#4a3f1e}
-.en{direction:ltr;text-align:left}
+.langbar{display:flex;justify-content:flex-end;margin-bottom:14px}
+.langbtn{border:1px solid var(--green);background:var(--paper);color:var(--green);font:inherit;font-weight:800;border-radius:999px;padding:8px 22px;cursor:pointer;box-shadow:0 4px 14px rgba(34,51,42,.08);transition:background .15s ease,color .15s ease}
+.langbtn:hover,.langbtn:focus-visible{background:var(--green);color:#f7f1de;outline:none}
+html[dir="ltr"] body{line-height:1.7}
 footer{margin-top:30px;text-align:center;color:var(--muted);font-size:.95rem}
 footer a{color:var(--green);font-weight:700;text-decoration-color:var(--gold);text-underline-offset:3px}
 .links{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:center;margin-bottom:10px}
@@ -40,6 +43,7 @@ footer a{color:var(--green);font-weight:700;text-decoration-color:var(--gold);te
 </style>
 </head>
 <body><div class="wrap">
+<div class="langbar"><button class="langbtn" id="langToggle" type="button" aria-label="Switch to English">English</button></div>
 
 <header class="hero">
 <svg class="logo" viewBox="0 0 100 100" role="img" aria-label="Soul Pact">
@@ -48,46 +52,64 @@ footer a{color:var(--green);font-weight:700;text-decoration-color:var(--gold);te
 <path d="M50 80 V50 M50 54 C50 40 40 32 27 32 C27 46 37 54 50 54 M50 45 C50 31 60 23 73 23 C73 37 63 45 50 45" stroke="#1e4d3a" stroke-width="5.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 <h1>Soul Pact</h1>
-<p class="tag">عهدك مع نفسك 🌱</p>
-<p class="sub">حجب ذاتي على جهازك أنت، يساعدك تلتزم بعهدك في لحظة الضعف — بلا إعلانات، بلا تتبّع، وبلا لقطات شاشة أو سجل تصفح.</p>
-<a class="btn" href="https://github.com/shinig3mi/soul-pact/releases/download/v1.0.0/Soul-Pact-1.0.0.apk">⬇ تحميل Soul Pact 1.0.0 لأندرويد</a>
-<p class="meta">مجاني • أندرويد 7 فأحدث • حوالي 5 ميجا • بلا حساب إجباري</p>
+<p class="tag" data-i18n="tag">عهدك مع نفسك 🌱</p>
+<p class="sub" data-i18n="sub">حجب ذاتي على جهازك أنت، يساعدك تلتزم بعهدك في لحظة الضعف — بلا إعلانات، بلا تتبّع، وبلا لقطات شاشة أو سجل تصفح.</p>
+<a class="btn" href="https://github.com/shinig3mi/soul-pact/releases/download/v1.0.0/Soul-Pact-1.0.0.apk" data-i18n="download">⬇ تحميل Soul Pact 1.0.0 لأندرويد</a>
+<p class="meta" data-i18n="meta">مجاني • أندرويد 7 فأحدث • حوالي 5 ميجا • بلا حساب إجباري</p>
 </header>
 
 <section class="grid">
-<div class="card"><div class="feat">🛡️</div><h2>حجب فوري</h2><p>المواقع والكلمات الصريحة تُحجب لحظة ظهورها، مع عبارة تشجيعية وزر رجوع واضح.</p></div>
-<div class="card"><div class="feat">🔒</div><h2>قفل العهد</h2><p>كلمة سر مع شخص تثق فيه وتأجيل فتح 24 ساعة، فلا يُكسر العهد في لحظة ضعف.</p></div>
-<div class="card"><div class="feat">🤲</div><h2>لحظة ضعف؟</h2><p>زر نجدة مجاني دائمًا يقفل التطبيقات المختارة 30 دقيقة حتى تعدّي اللحظة.</p></div>
-<div class="card"><div class="feat">🌙</div><h2>وضع الليل والسلسلة</h2><p>حماية أشد ليلًا، وعدّاد أيام يريك تقدّمك ويشجّعك تكمل.</p></div>
-<div class="card"><div class="feat">🔕</div><h2>خصوصية كاملة</h2><p>لا إعلانات، لا تتبّع، لا لقطات شاشة، لا سجل تصفح، ولا تقارير لأي حد.</p></div>
-<div class="card"><div class="feat">🌍</div><h2>عربي وإنجليزي</h2><p>يتبع لغة موبايلك تلقائيًا، وتقدر تغيّرها من الإعدادات في أي وقت.</p></div>
+<div class="card"><div class="feat">🛡️</div><h2 data-i18n="f1t">حجب فوري</h2><p data-i18n="f1p">المواقع والكلمات الصريحة تُحجب لحظة ظهورها، مع عبارة تشجيعية وزر رجوع واضح.</p></div>
+<div class="card"><div class="feat">🔒</div><h2 data-i18n="f2t">قفل العهد</h2><p data-i18n="f2p">كلمة سر مع شخص تثق فيه وتأجيل فتح 24 ساعة، فلا يُكسر العهد في لحظة ضعف.</p></div>
+<div class="card"><div class="feat">🤲</div><h2 data-i18n="f3t">لحظة ضعف؟</h2><p data-i18n="f3p">زر نجدة مجاني دائمًا يقفل التطبيقات المختارة 30 دقيقة حتى تعدّي اللحظة.</p></div>
+<div class="card"><div class="feat">🌙</div><h2 data-i18n="f4t">وضع الليل والسلسلة</h2><p data-i18n="f4p">حماية أشد ليلًا، وعدّاد أيام يريك تقدّمك ويشجّعك تكمل.</p></div>
+<div class="card"><div class="feat">🔕</div><h2 data-i18n="f5t">خصوصية كاملة</h2><p data-i18n="f5p">لا إعلانات، لا تتبّع، لا لقطات شاشة، لا سجل تصفح، ولا تقارير لأي حد.</p></div>
+<div class="card"><div class="feat">🌍</div><h2 data-i18n="f6t">عربي وإنجليزي</h2><p data-i18n="f6p">يتبع لغة موبايلك تلقائيًا، وتقدر تغيّرها من الإعدادات في أي وقت.</p></div>
 </section>
 
 <section class="card">
-<h2>خطوات التثبيت</h2>
+<h2 data-i18n="stepsTitle">خطوات التثبيت</h2>
 <ol class="steps">
-<li>نزّل ملف التطبيق من زر التحميل فوق.</li>
-<li>اسمح بالتثبيت من هذا المصدر مرة واحدة إن طلب أندرويد ذلك.</li>
-<li>افتح التطبيق ووافق على القواعد، ثم فعّل الحماية بخطوات قصيرة واحدة تلو الأخرى.</li>
-<li>اختر كلمة سر العهد مع شخص تثق فيه، وابدأ.</li>
+<li data-i18n="step1">نزّل ملف التطبيق من زر التحميل فوق.</li>
+<li data-i18n="step2">اسمح بالتثبيت من هذا المصدر مرة واحدة إن طلب أندرويد ذلك.</li>
+<li data-i18n="step3">افتح التطبيق ووافق على القواعد، ثم فعّل الحماية بخطوات قصيرة واحدة تلو الأخرى.</li>
+<li data-i18n="step4">اختر كلمة سر العهد مع شخص تثق فيه، وابدأ.</li>
 </ol>
 </section>
 
-<div class="note">التحديثات: أول يومين من نزول نسخة جديدة التنبيه اختياري، وبعدها التحديث إجباري حتى تظل الحماية قوية. الحماية والقفل يظلان شغالين أثناء التحديث، وبياناتك لا تُمسح.</div>
+<div class="note" data-i18n="note">التحديثات: أول يومين من نزول نسخة جديدة التنبيه اختياري، وبعدها التحديث إجباري حتى تظل الحماية قوية. الحماية والقفل يظلان شغالين أثناء التحديث، وبياناتك لا تُمسح.</div>
 
-<section class="card en" lang="en">
-<h2>Soul Pact — your pact with yourself</h2>
-<p>Self-blocking on your own device: instant blocking, a commitment lock with a trusted-person password and a 24-hour delayed unlock, and a free “weak moment” rescue button. No ads, no tracking, no screenshots, no browsing history.</p>
-<p><a href="https://github.com/shinig3mi/soul-pact/releases/download/v1.0.0/Soul-Pact-1.0.0.apk"><strong>Download Soul Pact 1.0.0 for Android</strong></a></p>
-</section>
 
 <footer>
 <div class="links">
-<a href="../privacy/">سياسة الخصوصية / Privacy Policy</a>
-<a href="../licenses/">التراخيص والمصادر / Licenses &amp; Sources</a>
-<a href="mailto:soulpact.support@gmail.com">الدعم / Support: soulpact.support@gmail.com</a>
+<a href="../privacy/" data-i18n="privacy">سياسة الخصوصية</a>
+<a href="../licenses/" data-i18n="licenses">التراخيص والمصادر</a>
+<a href="mailto:soulpact.support@gmail.com"><span data-i18n="support">الدعم</span>: soulpact.support@gmail.com</a>
 </div>
-<p>© 2026 أحمد سليمان — Soul Pact. جميع الحقوق محفوظة.</p>
+<p data-i18n="rights">© 2026 أحمد سليمان — Soul Pact. جميع الحقوق محفوظة.</p>
 </footer>
 
-</div></body></html>
+</div>
+<script>
+const I18N={
+ar:{title:"تحميل Soul Pact — عهدك مع نفسك",description:"حمّل Soul Pact لأندرويد: حجب ذاتي على جهازك، بلا إعلانات أو تتبّع، وبلا لقطات شاشة أو سجل تصفح.",toggle:"English",toggleLabel:"Switch to English",tag:"عهدك مع نفسك 🌱",sub:"حجب ذاتي على جهازك أنت، يساعدك تلتزم بعهدك في لحظة الضعف — بلا إعلانات، بلا تتبّع، وبلا لقطات شاشة أو سجل تصفح.",download:"⬇ تحميل Soul Pact 1.0.0 لأندرويد",meta:"مجاني • أندرويد 7 فأحدث • حوالي 5 ميجا • بلا حساب إجباري",f1t:"حجب فوري",f1p:"المواقع والكلمات الصريحة تُحجب لحظة ظهورها، مع عبارة تشجيعية وزر رجوع واضح.",f2t:"قفل العهد",f2p:"كلمة سر مع شخص تثق فيه وتأجيل فتح 24 ساعة، فلا يُكسر العهد في لحظة ضعف.",f3t:"لحظة ضعف؟",f3p:"زر نجدة مجاني دائمًا يقفل التطبيقات المختارة 30 دقيقة حتى تعدّي اللحظة.",f4t:"وضع الليل والسلسلة",f4p:"حماية أشد ليلًا، وعدّاد أيام يريك تقدّمك ويشجّعك تكمل.",f5t:"خصوصية كاملة",f5p:"لا إعلانات، لا تتبّع، لا لقطات شاشة، لا سجل تصفح، ولا تقارير لأي حد.",f6t:"عربي وإنجليزي",f6p:"يتبع لغة موبايلك تلقائيًا، وتقدر تغيّرها من الإعدادات في أي وقت.",stepsTitle:"خطوات التثبيت",step1:"نزّل ملف التطبيق من زر التحميل فوق.",step2:"اسمح بالتثبيت من هذا المصدر مرة واحدة إن طلب أندرويد ذلك.",step3:"افتح التطبيق ووافق على القواعد، ثم فعّل الحماية بخطوات قصيرة واحدة تلو الأخرى.",step4:"اختر كلمة سر العهد مع شخص تثق فيه، وابدأ.",note:"التحديثات: أول يومين من نزول نسخة جديدة التنبيه اختياري، وبعدها التحديث إجباري حتى تظل الحماية قوية. الحماية والقفل يظلان شغالين أثناء التحديث، وبياناتك لا تُمسح.",privacy:"سياسة الخصوصية",licenses:"التراخيص والمصادر",support:"الدعم",rights:"© 2026 أحمد سليمان — Soul Pact. جميع الحقوق محفوظة."},
+en:{title:"Download Soul Pact — your pact with yourself",description:"Download Soul Pact for Android: self-blocking on your own device, with no ads, tracking, screenshots, or browsing history.",toggle:"العربية",toggleLabel:"التبديل إلى العربية",tag:"Your pact with yourself 🌱",sub:"Self-blocking on your own device to help you keep your pact in a weak moment — no ads, no tracking, no screenshots, and no browsing history.",download:"⬇ Download Soul Pact 1.0.0 for Android",meta:"Free • Android 7 or later • About 5 MB • No account required",f1t:"Instant blocking",f1p:"Explicit websites and words are blocked the moment they appear, with an encouraging phrase and a clear back button.",f2t:"Pact lock",f2p:"A trusted-person password with a 24-hour delayed unlock, so your pact cannot be broken in a weak moment.",f3t:"Weak moment?",f3p:"A rescue button that is always free and locks your chosen apps for 30 minutes until the moment passes.",f4t:"Night mode & streak",f4p:"Stronger protection at night, plus a day counter that shows your progress and encourages you to keep going.",f5t:"Complete privacy",f5p:"No ads, no tracking, no screenshots, no browsing history, and no reports to anyone.",f6t:"Arabic & English",f6p:"Follows your phone language automatically, and you can change it in Settings at any time.",stepsTitle:"Installation steps",step1:"Download the app file using the download button above.",step2:"Allow installation from this source once if Android asks.",step3:"Open the app, accept the rules, then turn on protection through short steps, one at a time.",step4:"Choose your pact password with someone you trust, and begin.",note:"Updates: for the first two days after a new version is released, updating is optional; after that it becomes required so protection stays strong. Protection and your lock keep working during the update, and your data is not erased.",privacy:"Privacy Policy",licenses:"Licenses & Sources",support:"Support",rights:"© 2026 Ahmed Soliman — Soul Pact. All rights reserved."}
+};
+function setLang(lang){
+  const t=I18N[lang]||I18N.ar;
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+  document.title=t.title;
+  const meta=document.querySelector('meta[name="description"]'); if(meta) meta.content=t.description;
+  document.querySelectorAll("[data-i18n]").forEach(el=>{const v=t[el.dataset.i18n]; if(v) el.textContent=v;});
+  const btn=document.getElementById("langToggle");
+  btn.textContent=t.toggle; btn.setAttribute("aria-label",t.toggleLabel);
+  try{localStorage.setItem("soulPactLang",lang);}catch(e){}
+}
+let saved="ar"; try{saved=localStorage.getItem("soulPactLang")||"ar";}catch(e){}
+setLang(saved==="en"?"en":"ar");
+document.getElementById("langToggle").addEventListener("click",()=>{
+  setLang(document.documentElement.lang==="ar"?"en":"ar");
+});
+</script>
+</body></html>
