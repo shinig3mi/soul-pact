@@ -23,6 +23,7 @@ body{margin:0;background:var(--cream);color:var(--ink);font-family:"IBM Plex San
 .btn{position:relative;z-index:1;display:inline-block;margin-top:28px;background:linear-gradient(180deg,#d9a94a,#b98a2f);color:#1c2b21;font-weight:800;font-size:1.2rem;padding:16px 42px;border-radius:999px;text-decoration:none;box-shadow:0 12px 28px rgba(0,0,0,.32);transition:transform .15s ease,box-shadow .15s ease}
 .btn:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(0,0,0,.36)}
 .meta{position:relative;z-index:1;margin-top:14px;color:#cfdcc9;font-size:.95rem}
+.count{position:relative;z-index:1;margin-top:10px;color:#e9dfc2;font-weight:800;font-size:1.05rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:22px 0}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:24px 26px;box-shadow:0 8px 24px rgba(34,51,42,.06)}
 .card h2{margin:0 0 10px;font-size:1.25rem;color:var(--green)}
@@ -56,6 +57,7 @@ footer a{color:var(--green);font-weight:700;text-decoration-color:var(--gold);te
 <p class="sub" data-i18n="sub">حجب ذاتي على جهازك أنت، يساعدك تلتزم بعهدك في لحظة الضعف — بلا إعلانات، بلا تتبّع، وبلا لقطات شاشة أو سجل تصفح.</p>
 <a class="btn" href="https://github.com/shinig3mi/soul-pact/releases/download/v1.2.0/Soul-Pact-1.2.0.apk" data-i18n="download">⬇ تحميل Soul Pact 1.2.0 لأندرويد</a>
 <p class="meta" data-i18n="meta">مجاني • أندرويد 7 فأحدث • حوالي 5 ميجا • بلا حساب إجباري</p>
+<p class="count" id="installCount" hidden></p>
 </header>
 
 <section class="grid">
@@ -104,8 +106,27 @@ function setLang(lang){
   document.querySelectorAll("[data-i18n]").forEach(el=>{const v=t[el.dataset.i18n]; if(v) el.textContent=v;});
   const btn=document.getElementById("langToggle");
   btn.textContent=t.toggle; btn.setAttribute("aria-label",t.toggleLabel);
+  if(typeof renderCount==="function") renderCount();
   try{localStorage.setItem("soulPactLang",lang);}catch(e){}
 }
+let installTotal=0;
+function renderCount(){
+  const el=document.getElementById("installCount");
+  if(!el) return;
+  if(installTotal>=1){
+    const n=installTotal.toLocaleString("en-US");
+    el.textContent=document.documentElement.lang==="ar"
+      ? "نزّله "+n+" شخص"
+      : "Downloaded by "+n+(installTotal===1?" person":" people");
+    el.hidden=false;
+  }else{
+    el.hidden=true;
+  }
+}
+fetch("https://soul-pact-entitlement.soulpact.workers.dev/v1/installs/count")
+  .then(r=>r.ok?r.json():null)
+  .then(d=>{ if(d&&Number.isFinite(d.count)){ installTotal=d.count; renderCount(); } })
+  .catch(()=>{});
 let saved="ar"; try{saved=localStorage.getItem("soulPactLang")||"ar";}catch(e){}
 setLang(saved==="en"?"en":"ar");
 document.getElementById("langToggle").addEventListener("click",()=>{
